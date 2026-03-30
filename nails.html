@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>NailMastery | Яркий курс маникюра</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #fff5f0 0%, #ffe8de 100%);
+      color: #2e241f;
+      line-height: 1.5;
+    }
+    /* Анимации */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(194,132,100,0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(194,132,100,0); }
+      100% { box-shadow: 0 0 0 0 rgba(194,132,100,0); }
+    }
+    .fade-up { animation: fadeUp 0.4s ease; }
+
+    /* Страница преподавателя (яркая) */
+    .teacher-page {
+      min-height: 100vh;
+      background: radial-gradient(circle at 10% 30%, #fff0e6, #ffddcf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .teacher-card {
+      max-width: 950px;
+      background: rgba(255, 255, 245, 0.96);
+      backdrop-filter: blur(2px);
+      border-radius: 64px;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.05);
+      text-align: center;
+      padding: 2.5rem 2rem;
+      transition: transform 0.2s;
+      border: 1px solid rgba(255,215,195,0.8);
+    }
+    .teacher-card:hover { transform: scale(1.01); }
+    .teacher-avatar {
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, #ecc7b5, #dbaa90);
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.2rem;
+      color: white;
+      box-shadow: 0 12px 18px rgba(0,0,0,0.1);
+    }
+    .teacher-name { font-size: 2.2rem; font-weight: 800; background: linear-gradient(135deg, #9b5e45, #c28464); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .teacher-badge { background: #f7dfd3; display: inline-block; padding: 0.3rem 1.4rem; border-radius: 40px; font-size: 0.85rem; font-weight: 600; margin: 1rem 0; color: #8b5a44; }
+    .skills { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin: 1.2rem 0; }
+    .skill-tag { background: #f0e0d6; padding: 0.4rem 1.2rem; border-radius: 60px; font-size: 0.85rem; font-weight: 600; color: #5c3a2e; transition: 0.1s; }
+    .btn-start {
+      background: linear-gradient(95deg, #c28464, #b06d4b);
+      color: white; border: none; padding: 1rem 2.2rem; font-size: 1.2rem;
+      font-weight: 700; border-radius: 80px; cursor: pointer; margin-top: 1.5rem;
+      transition: 0.2s; box-shadow: 0 8px 20px rgba(194,132,100,0.4);
+    }
+    .btn-start:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(194,132,100,0.5); }
+
+    /* Основной интерфейс курса */
+    .course-container { display: none; background: #fef7f2; }
+    .top-bar {
+      background: rgba(255, 248, 242, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 0.8rem 2rem;
+      border-bottom: 1px solid #ffe0d0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .progress-container { flex: 1; max-width: 280px; background: #f0ddd2; border-radius: 30px; height: 10px; overflow: hidden; }
+    .progress-fill { background: linear-gradient(90deg, #c28464, #e0a586); width: 0%; height: 10px; border-radius: 30px; transition: width 0.3s; }
+    .sidebar-toggle-desktop {
+      background: #f3e1d6; border: none; padding: 0.5rem 1rem; border-radius: 40px;
+      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      transition: 0.2s;
+    }
+    .sidebar-toggle-desktop:hover { background: #e9cfc2; transform: scale(0.97); }
+    .main-container { display: flex; min-height: calc(100vh - 70px); }
+    /* Сайдбар */
+    .sidebar {
+      width: 310px;
+      background: #fffbf7;
+      border-right: 1px solid #f3e0d4;
+      padding: 1.5rem 0;
+      overflow-y: auto;
+      max-height: calc(100vh - 70px);
+      transition: width 0.2s, padding 0.2s, opacity 0.2s;
+    }
+    .sidebar.collapsed { width: 0; padding: 0; overflow: hidden; border-right: none; }
+    .sidebar-nav { display: flex; flex-direction: column; }
+    .nav-item {
+      padding: 0.7rem 1.8rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #7b5442;
+      cursor: pointer;
+      transition: 0.15s;
+      border-left: 4px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-item i { width: 26px; color: #cb9b82; font-size: 1.1rem; }
+    .nav-item:hover { background: #fcefe7; color: #4e3226; }
+    .nav-item.active { background: #f9e4d8; border-left-color: #c28464; font-weight: 700; color: #4e3226; }
+    .content-area {
+      flex: 1;
+      padding: 2rem 2rem;
+      max-width: 1100px;
+      background: white;
+      margin: 0 auto;
+      transition: max-width 0.2s;
+      border-radius: 32px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.02), 0 8px 20px rgba(0,0,0,0.02);
+    }
+    .sidebar.collapsed + .content-area { max-width: 1300px; }
+    /* Страницы уроков */
+    .page { display: none; }
+    .page.active-page { display: block; animation: fadeUp 0.35s; }
+    .page h2 {
+      font-size: 2rem; font-weight: 800; color: #7b4d36;
+      border-left: 6px solid #ecc2ab; padding-left: 1rem; margin-bottom: 1.4rem;
+    }
+    .video-block {
+      background: linear-gradient(115deg, #fff4ed, #fffbf7);
+      border-radius: 36px;
+      padding: 1.2rem;
+      margin: 1.5rem 0;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+    }
+    .video-block iframe {
+      width: 100%;
+      max-width: 560px;
+      height: 315px;
+      border-radius: 28px;
+      border: none;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    }
+    .task-box, .note-box {
+      background: #fff3ed;
+      border-left: 5px solid #e1b29a;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .quiz-btn {
+      background: #f3e0d4;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .quiz-btn:hover { background: #e9cfc2; transform: translateY(-2px); }
+    .nav-buttons { display: flex; justify-content: space-between; margin-top: 2.5rem; }
+    footer {
+      background: #fff2ea;
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.8rem;
+      border-top: 1px solid #ffe2d2;
+    }
+    /* Адаптив: телефоны */
+    @media (max-width: 760px) {
+      .top-bar { padding: 0.7rem 1rem; }
+      .sidebar-toggle-desktop .desktop-text { display: none; }
+      .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        height: 100%;
+        z-index: 1000;
+        transition: 0.2s;
+        width: 280px;
+        background: white;
+        box-shadow: 2px 0 20px rgba(0,0,0,0.1);
+        max-height: 100vh;
+      }
+      .sidebar.open-mobile { left: 0; }
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 999;
+      }
+      .overlay.open { display: block; }
+      .content-area { padding: 1.2rem; margin: 0; border-radius: 0; }
+      .video-block iframe { height: 200px; }
+      .teacher-card { padding: 1.5rem; margin: 1rem; }
+      .teacher-name { font-size: 1.7rem; }
+    }
+    /* Планшеты */
+    @media (min-width: 761px) and (max-width: 1024px) {
+      .content-area { padding: 1.8rem; }
+    }
+    /* Красочные детали */
+    .top-bar i, .sidebar-toggle-desktop i { color: #c28464; }
+    .progress-text { font-weight: 600; background: #fff1e8; padding: 0.2rem 0.8rem; border-radius: 40px; }
+  </style>
+</head>
+<body>
+
+<!-- СТРАНИЦА ПРЕПОДАВАТЕЛЯ -->
+<div id="teacherPage" class="teacher-page">
+  <div class="teacher-card">
+    <div class="teacher-avatar"><i class="fas fa-spa"></i></div>
+    <h1 class="teacher-name">Salibekova Kamola</h1>
+    <div class="teacher-badge"><i class="fas fa-award"></i> Мастер-эксперт международного класса</div>
+    <p style="margin: 1rem 0;">✨ 12 лет в ногтевом сервисе, преподаватель, топ-мастер сети “Nail Lab”. Обучила 800+ специалистов из 5 стран. ✨</p>
+    <div class="skills">
+      <span class="skill-tag">🏆 Аппаратный маникюр</span>
+      <span class="skill-tag">🎨 3D-дизайн</span>
+      <span class="skill-tag">📐 Моделирование</span>
+      <span class="skill-tag">🧴 Гигиена и СанПиН</span>
+      <span class="skill-tag">💼 Бизнес-коучинг</span>
+    </div>
+    <p><i class="fas fa-medal"></i> Сертифицированный тренер EzFlow, CND, TNL.</p>
+    <button id="startCourseBtnTeacher" class="btn-start"><i class="fas fa-gem"></i> Начать обучение (20 уроков)</button>
+  </div>
+</div>
+
+<!-- ОСНОВНОЙ ИНТЕРФЕЙС КУРСА -->
+<div id="courseContainer" class="course-container">
+  <div class="top-bar">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <i class="fas fa-hand-sparkles" style="font-size: 1.4rem;"></i>
+      <span style="font-weight: 700;">NailMastery</span>
+      <button id="sidebarToggleUniversal" class="sidebar-toggle-desktop">
+        <i class="fas fa-bars"></i> <span class="desktop-text">Меню уроков</span>
+      </button>
+      <button id="backToTeacherBtn" class="sidebar-toggle-desktop" style="background:#e9cfc2;">
+        <i class="fas fa-chalkboard-user"></i> <span class="desktop-text">Преподаватель</span>
+      </button>
+    </div>
+    <div class="progress-container"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text"><span id="progressPercent">0%</span> пройдено</div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+  <div class="main-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-nav" id="navContainer"></div>
+    </aside>
+    <main class="content-area" id="contentArea"></main>
+  </div>
+  <footer><i class="fas fa-heart" style="color:#c28464;"></i> Практический курс с видео и домашними заданиями. Работает на любых устройствах.</footer>
+</div>
+
+<script>
+  // ========== ВСЕ УРОКИ (0..20) ==========
+  const pagesData = {
+    0: { title: "🌟 Добро пожаловать!", content: `<h2>Старт обучения</h2><p>Поздравляю! Вы сделали первый шаг. Здесь 20 уроков, видео и задания.</p><div class="video-block"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=hello" title="Приветствие"></iframe><p>🎥 Приветственное видео от Анны</p></div><div class="task-box"><strong>📝 Задание:</strong> запишите свои цели.</div>` },
+    1: { title: "Правда о профессии", content: `<h2>📌 Плюсы и минусы</h2><p>Свободный график, творчество, нагрузка на спину.</p><div class="video-block"><iframe src="https://www.youtube.com/embed/example1" title="Реалии"></iframe></div><div class="task-box">✍️ Напишите 3 причины, почему вы идете в профессию.</div>` },
+    2: { title: "Виды маникюра", content: `<h2>📌 Классика, аппарат, комби</h2><ul><li>Классический</li><li>Аппаратный</li><li>Комбинированный</li></ul><div class="video-block"><iframe src="https://www.youtube.com/embed/example2" title="Виды"></iframe></div>` },
+    3: { title: "Инструментарий", content: `<h2>📌 Что купить новичку</h2><p>Бюджет 15-20 тыс. Фрезы, пилки, лампа.</p><div class="note-box">📋 Чек-лист покупок в файле (прилагается).</div>` },
+    4: { title: "Строение ногтя", content: `<h2>📌 Анатомия</h2><p>Матрикс, кутикула, птеригий – зоны безопасности.</p><div class="video-block"><iframe src="https://www.youtube.com/embed/example3" title="Анатомия"></iframe></div>` },
+    5: { title: "СанПиН", content: `<h2>📌 Дезинфекция и стерилизация</h2><p>Три уровня обработки. Сухожар обязателен.</p><div class="task-box">🧼 Организуйте рабочее место.</div>` },
+    6: { title: "Безопасность мастера", content: `<h2>📌 Защита</h2><p>Пылесос, очки, SPF-перчатки.</p><div class="video-block"><iframe src="https://www.youtube.com/embed/example4" title="Безопасность"></iframe></div>` },
+    7: { title: "Противопоказания", content: `<h2>📌 Медицинские ограничения</h2><p>Грибок, онхолизис – отказ. Скрипт вежливого отказа.</p><button class="quiz-btn" id="quizMedBtn">🧪 Пройти тест</button>` },
+    8: { title: "Классический маникюр", content: `<h2>📌 Пошаговая классика</h2><ol><li>Ванночка</li><li>Отодвигание</li><li>Срез</li></ol><div class="video-block"><iframe src="https://www.youtube.com/embed/example5" title="Классика"></iframe></div><div class="task-box">✂️ Отработайте на тренажере.</div>` },
+    9: { title: "Аппаратный маникюр", content: `<h2>📌 Аппаратная техника</h2><p>Фрезы: пламя, шар, конус. Скорость 10-15 тыс.</p><div class="video-block"><iframe src="https://www.youtube.com/embed/example6" title="Аппарат"></iframe></div>` },
+    10: { title: "Комбинированный", content: `<h2>📌 Комби</h2><p>Аппарат + доработка кусачками.</p>` },
+    11: { title: "Подготовка к покрытию", content: `<h2>📌 Дегидратор, праймер, баф</h2><div class="note-box">Чек-лист готовности ногтя.</div>` },
+    12: { title: "Базы и топы", content: `<h2>📌 Выбор баз</h2><p>Каучуковая, левеллер.</p>` },
+    13: { title: "Техника нанесения гель-лака", content: `<h2>📌 Идеальное покрытие</h2><p>Сотовая техника, герметизация.</p><div class="video-block"><iframe src="https://www.youtube.com/embed/example7" title="Гель-лак"></iframe></div>` },
+    14: { title: "Выравнивание пластины", content: `<h2>📌 Левеллер и архитектура</h2><div class="task-box">📸 Фото до/после.</div>` },
+    15: { title: "Базовые дизайны", content: `<h2>📌 Френч, градиент, втирка</h2><div class="video-block"><iframe src="https://www.youtube.com/embed/example8" title="Дизайн"></iframe></div>` },
+    16: { title: "Тренды 2025", content: `<h2>📌 Молочный, стекло</h2><div class="task-box">✨ Сделайте трендовый дизайн.</div>` },
+    17: { title: "Упражнения для рук", content: `<h2>📌 Набивка руки</h2><p>Рисование линий, фреза на апельсине.</p><div class="video-block"><iframe src="https://www.youtube.com/embed/example9" title="Упражнения"></iframe></div>` },
+    18: { title: "7 ошибок новичка", content: `<h2>📌 Ошибки и исправления</h2><ul><li>Перепил → меньше давления</li><li>Поднятие кутикулы → угол 15°</li></ul>` },
+    19: { title: "Общение с клиентами", content: `<h2>📌 Сервис и продажи</h2><p>Карта клиента, повышение чека.</p><div class="task-box">💬 Составьте скрипты.</div>` },
+    20: { title: "Продвижение", content: `<h2>📌 Как найти клиентов</h2><p>Avito, соцсети, бесплатные модели.</p><div class="certificate" style="text-align:center; margin-top:1rem;"><i class="fas fa-award fa-2x"></i><h3>Сертификат</h3><button class="quiz-btn" id="generateCertBtn">🎓 Получить сертификат</button></div>` }
+  };
+
+  let visitedPages = JSON.parse(localStorage.getItem('nailProgress')) || [];
+  let currentPage = parseInt(localStorage.getItem('currentCoursePage')) || 0;
+  let sidebarCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+
+  const teacherPageDiv = document.getElementById('teacherPage');
+  const courseContainer = document.getElementById('courseContainer');
+  const startBtn = document.getElementById('startCourseBtnTeacher');
+  const navContainer = document.getElementById('navContainer');
+  const contentArea = document.getElementById('contentArea');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const universalToggle = document.getElementById('sidebarToggleUniversal');
+  const backToTeacherBtn = document.getElementById('backToTeacherBtn');
+
+  // Функции прогресса
+  function updateProgress() {
+    const total = 21;
+    const completed = visitedPages.length;
+    const percent = Math.round((completed / total) * 100);
+    const fill = document.getElementById('progressFill');
+    const percentSpan = document.getElementById('progressPercent');
+    if (fill) fill.style.width = percent + '%';
+    if (percentSpan) percentSpan.innerText = percent + '%';
+    localStorage.setItem('nailProgress', JSON.stringify(visitedPages));
+  }
+  function markPageCompleted(pageId) {
+    if (!visitedPages.includes(pageId)) {
+      visitedPages.push(pageId);
+      updateProgress();
+    }
+  }
+
+  function renderPage(pageId) {
+    const data = pagesData[pageId];
+    if (!data) return;
+    const pageDiv = document.createElement('div');
+    pageDiv.className = 'page active-page';
+    pageDiv.id = `page-${pageId}`;
+    pageDiv.innerHTML = `
+      ${data.content}
+      <div class="nav-buttons">
+        <button class="quiz-btn" id="prevBtn" ${pageId === 0 ? 'disabled style="opacity:0.4"' : ''}>← Предыдущий</button>
+        <button class="quiz-btn" id="nextBtn" ${pageId === 20 ? 'disabled style="opacity:0.4"' : ''}>Следующий →</button>
+      </div>
+    `;
+    contentArea.innerHTML = '';
+    contentArea.appendChild(pageDiv);
+    document.getElementById('prevBtn')?.addEventListener('click', () => { if (currentPage > 0) goToPage(currentPage - 1); });
+    document.getElementById('nextBtn')?.addEventListener('click', () => { if (currentPage < 20) goToPage(currentPage + 1); });
+    if (pageId === 7) {
+      const testBtn = document.getElementById('quizMedBtn');
+      if (testBtn) testBtn.onclick = () => alert("📋 Тест: 1) Как стерилизовать? 2) При грибке? Ответ: сухожар, отказ клиенту.");
+    }
+    if (pageId === 20) {
+      const certGen = document.getElementById('generateCertBtn');
+      if (certGen) certGen.onclick = () => alert("🎉 Поздравляем! Вы прошли курс. Сертификат можно сохранить (PDF-заглушка).");
+    }
+    markPageCompleted(pageId);
+    localStorage.setItem('currentCoursePage', currentPage);
+  }
+
+  function goToPage(pageId) {
+    if (pageId < 0 || pageId > 20) return;
+    currentPage = pageId;
+    renderPage(currentPage);
+    updateActiveNav();
+  }
+
+  function updateActiveNav() {
+    document.querySelectorAll('.nav-item').forEach(item => {
+      const p = parseInt(item.dataset.page);
+      if (p === currentPage) item.classList.add('active');
+      else item.classList.remove('active');
+    });
+  }
+
+  function buildNavigation() {
+    navContainer.innerHTML = '';
+    for (let i = 0; i <= 20; i++) {
+      const info = pagesData[i];
+      const navItem = document.createElement('div');
+      navItem.className = 'nav-item';
+      navItem.innerHTML = `<i class="fas ${i===0 ? 'fa-home' : 'fa-book-open'}"></i> ${i}. ${info.title.substring(0, 28)}`;
+      navItem.dataset.page = i;
+      navItem.addEventListener('click', (e) => {
+        e.preventDefault();
+        goToPage(i);
+        if (window.innerWidth <= 760) closeMobileMenu();
+      });
+      navContainer.appendChild(navItem);
+    }
+  }
+
+  // Универсальное управление сайдбаром (десктоп — сворачивание, мобила — выезд)
+  function isMobile() { return window.innerWidth <= 760; }
+  function applyDesktopSidebarState() {
+    if (!isMobile()) {
+      if (sidebarCollapsed) sidebar.classList.add('collapsed');
+      else sidebar.classList.remove('collapsed');
+    }
+  }
+  function toggleSidebarUniversal() {
+    if (isMobile()) {
+      // Открыть/закрыть мобильное меню
+      if (sidebar.classList.contains('open-mobile')) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
+    } else {
+      sidebarCollapsed = !sidebarCollapsed;
+      applyDesktopSidebarState();
+      localStorage.setItem('sidebarCollapsed', sidebarCollapsed);
+    }
+  }
+  function openMobileMenu() { sidebar.classList.add('open-mobile'); overlay.classList.add('open'); }
+  function closeMobileMenu() { sidebar.classList.remove('open-mobile'); overlay.classList.remove('open'); }
+
+  // Возврат к преподавателю
+  function backToTeacher() {
+    teacherPageDiv.style.display = 'flex';
+    courseContainer.style.display = 'none';
+    // Сохраняем всё
+  }
+
+  // Старт курса
+  startBtn.addEventListener('click', () => {
+    teacherPageDiv.style.display = 'none';
+    courseContainer.style.display = 'block';
+    buildNavigation();
+    applyDesktopSidebarState();
+    updateProgress();
+    goToPage(currentPage);
+    localStorage.setItem('courseStarted', 'true');
+  });
+
+  universalToggle.addEventListener('click', toggleSidebarUniversal);
+  backToTeacherBtn.addEventListener('click', backToTeacher);
+  overlay.addEventListener('click', closeMobileMenu);
+
+  // Инициализация: если курс не стартовал, показываем учителя
+  if (localStorage.getItem('courseStarted') === 'true') {
+    // Не форсируем автоматический вход, пусть нажимают кнопку "Начать"
+    // Но при желании можно восстановить, но оставим стандарт: страница учителя.
+  }
+  // При обновлении, если курс был активен, но мы не сохраняем состояние — по умолчанию учитель.
+  // Дополнительно: следим за ресайзом для десктоп-сайдбара
+  window.addEventListener('resize', () => {
+    if (!isMobile()) {
+      if (sidebar.classList.contains('open-mobile')) closeMobileMenu();
+      applyDesktopSidebarState();
+    } else {
+      // Если на десктопе был collapsed, на мобилке не применяем
+      sidebar.classList.remove('collapsed');
+    }
+  });
+</script>
+</body>
+</html>
