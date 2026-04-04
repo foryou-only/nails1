@@ -11,7 +11,147 @@ body {
   line-height: 1.5;
 }
 .sans { font-family: 'Inter', sans-serif; }
+/* Адаптация */
+.menu-toggle {
+  display: none;
+}
+@media (max-width: 760px) {
+  /* .menu-toggle {
+    display: block;
+    margin: 0.5rem 1rem;
+    width: calc(100% - 2rem);
+  } */
+}
 
+/* ===== ПРОКАНЧИВАЕМ АДАПТИВНОСТЬ ===== */
+
+/* Планшеты (вертикальная и горизонтальная) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* .sidebar {
+    width: 260px;
+  }
+  .content-area {
+    padding: 1.5rem;
+  }
+  .page h2 {
+    font-size: 1.8rem;
+  }
+  .video-block iframe {
+    height: 280px;
+  } */
+}
+
+/* Мобильные телефоны (до 767px) */
+@media (max-width: 767px) {
+  /* .top-bar {
+    padding: 0.6rem 1rem;
+    flex-wrap: wrap;
+  }
+  .top-bar > div:first-child {
+    order: 1;
+  }
+  .progress-container {
+    order: 3;
+    width: 100%;
+    max-width: none;
+    margin-top: 0.5rem;
+  }
+  .progress-text {
+    order: 2;
+  }
+  .content-area {
+    padding: 1rem;
+  }
+  .page h2 {
+    font-size: 1.5rem;
+    padding-left: 0.8rem;
+  }
+  .video-block iframe {
+    height: 180px;
+  } */
+  /* Горизонтальная прокрутка для таблиц */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  th, td {
+    white-space: normal;
+    min-width: 100px;
+  }
+  .nav-buttons .quiz-btn {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Очень маленькие телефоны (≤480px) */
+@media (max-width: 480px) {
+  /* .sidebar-toggle-desktop .desktop-text {
+    display: none;
+  }
+  .top-bar button {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.7rem;
+  }
+  .page h2 {
+    font-size: 1.3rem;
+  }
+  .page p, .page li {
+    font-size: 0.85rem;
+  }
+  .video-block iframe {
+    height: 150px;
+  }
+  .teacher-card {
+    padding: 1rem;
+  }
+  .teacher-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  .teacher-photo {
+    width: 100px;
+    height: 100px;
+  }
+  .teacher-title h1 {
+    font-size: 1.8rem;
+  }
+  .facts-list li {
+    font-size: 0.75rem;
+  } */
+}
+
+/* Широкие экраны (от 1400px) */
+@media (min-width: 1400px) {
+  /* .content-area {
+    max-width: 1200px;
+    padding: 2rem 3rem;
+  }
+  .page h2 {
+    font-size: 2.5rem;
+  }
+  .video-block iframe {
+    max-width: 720px;
+    height: 400px;
+  } */
+}
+
+/* Улучшение touch-целей на мобильных */
+@media (max-width: 767px) {
+  /* .nav-item,
+  .quiz-btn,
+  .sidebar-toggle-desktop,
+  .btn-start {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .social-icon {
+    width: 44px;
+    height: 44px;
+  } */
+}
 /* ===== АНИМАЦИИ ПЛАВНОГО ПОЯВЛЕНИЯ ===== */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(15px);}
@@ -158,9 +298,11 @@ body {
   color: #c2a166;
 }
 .social-links {
-  margin-top: 1rem;
   display: flex;
+  justify-content: center;
+  align-items: center;
   gap: 1rem;
+  margin-top: 1rem;
 }
 .social-icon {
   display: inline-flex;
@@ -253,7 +395,10 @@ body {
 
 /* ===== КУРС (контейнер) ===== */
 .course-app { display: none; }
-.course-container { background: #0c0c0c; }
+.course-container {
+  display:  contents; 
+  padding-top: 60px;
+  background: #0c0c0c; }
 .top-bar {
   background: #0a0a0a;
   border-bottom: 1px solid #2a2a2a;
@@ -297,8 +442,12 @@ body {
   border-color: #c2a166;
   color: #d4af6a;
 }
-.main-container { display: flex; min-height: calc(100vh - 70px); }
-.sidebar {
+.main-container { 
+  display: flex;
+  margin-top: 0;
+  padding: 0;
+}
+/* .sidebar {
   width: 310px;
   background: #0f0f0f;
   border-right: 1px solid #262626;
@@ -306,14 +455,14 @@ body {
   overflow-y: auto;
   max-height: calc(100vh - 70px);
   transition: width 0.2s;
-}
+} */
 .sidebar.collapsed { width: 0; padding: 0; overflow: hidden; }
 
-.sidebar-nav {
+/* .sidebar-nav {
   display: flex;
   flex-direction: column;
   gap: 4px;
-}
+} */
 
 .nav-item {
   padding: 0.6rem 1.2rem;
@@ -477,13 +626,61 @@ footer {
 }
 
 /* ===== АДАПТИВНОСТЬ ===== */
-@media (max-width: 760px) {
-  .sidebar { position: fixed; left: -100%; top: 0; height: 100%; z-index: 1000; width: 280px; }
-  .sidebar.open-mobile { left: 0; }
-  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 999; }
-  .overlay.open { display: block; }
-  .content-area { padding: 1.2rem; }
-  .video-block iframe { height: 200px; }
-  .teacher-header { flex-direction: column; text-align: center; }
-  .social-links { justify-content: center; }
+/*  */
+/* Кастомный скроллбар для меню (золотой) */
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar {
+  width: 310px;
+  background: #0f0f0f;
+  border-right: 1px solid #262626;
+  padding: 1rem 0 0 0;
+  margin-bottom: 0;
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+  height: auto;               /* было 100vh – меняем */
+  align-self: flex-start;    /* чтобы прилипал, но не растягивался */
+  max-height: 100vh;         /* ограничиваем, но не фиксируем */
+}
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: #1e1e1e;
+  border-radius: 10px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: #d4af6a;
+  border-radius: 10px;
+}
+.sidebar, .content-area {
+  vertical-align: top;
+  display: inline-block; /* или flex */
+}
+
+/* Убираем лишние отступы снизу, чтобы не было чёрной полосы */
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 0; /* Убираем нижний отступ */
+  margin-bottom: 0;
+}
+
+/* таблицы страницы */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th, td {
+  border: 1px solid #d9ae6a;
+  padding: 8px;
+  text-align: left;
+}
+th {
+  background: rgba(217, 174, 106, 0.2);
 }
