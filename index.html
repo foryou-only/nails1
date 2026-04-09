@@ -75,7 +75,15 @@
     <footer>© NAIL HERITAGE — курс маникюра</footer>
   </div>
 </div>
-
+<script>
+  // Проверяем, что мы находимся внутри Telegram WebApp
+  if (window.Telegram && window.Telegram.WebApp) {
+    // Отправляем команду на расширение
+    window.Telegram.WebApp.expand();
+    // (Опционально) Сообщаем, что приложение готово
+    window.Telegram.WebApp.ready();
+  }
+</script>
 <script src="js/functions.js"></script>
 </body>
 </html>
