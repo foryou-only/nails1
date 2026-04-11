@@ -6,7 +6,7 @@ const pagesData = {
       <h2>Добро пожаловать на курс «Nail Heritage»</h2>
       <p>Меня зовут Анна Вересова, и я приветствую вас в мире профессионального маникюра. Этот курс создан для тех, кто хочет освоить востребованную творческую профессию с нуля или систематизировать имеющиеся знания.</p>
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=hello" title="Приветственное видео"></iframe>
+        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=hello" title="Приветственное видео" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Посмотрите вступительное видео, чтобы понять структуру курса и настроиться на обучение</p>
       </div>
       <h3>Как работать с курсом?</h3>
@@ -27,14 +27,13 @@ const pagesData = {
       </div>
     `
   },
-  1: { 
-    title: "Правда о профессии", 
+  1: {
+    title: "Правда о профессии",
     content: `
       <h2>📜 Правда о профессии мастера маникюра</h2>
       <p>Прежде чем погрузиться в технические детали, важно честно оценить все стороны профессии. Маникюр — это не только творчество и лёгкие деньги, но и серьёзная ответственность, физическая нагрузка и постоянное обучение.</p>
-      
       <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.5rem 0;">
-        <div style="flex: 1; background: #1a1a1a; padding: 1rem; border-radius: 20px; border-left: 4px solid #d4af6a;">
+        <div style="flex: 1; min-width: 240px; background: #1a1a1a; padding: 1rem; border-radius: 20px; border-left: 4px solid #d4af6a;">
           <h3 style="color: #d4af6a;"><i class="fas fa-plus-circle"></i> Плюсы</h3>
           <ul style="margin-top: 0.5rem;">
             <li>✨ Свободный график и возможность работать на себя</li>
@@ -44,7 +43,7 @@ const pagesData = {
             <li>🤝 Живое общение, благодарные клиенты</li>
           </ul>
         </div>
-        <div style="flex: 1; background: #1a1a1a; padding: 1rem; border-radius: 20px; border-left: 4px solid #b45f3b;">
+        <div style="flex: 1; min-width: 240px; background: #1a1a1a; padding: 1rem; border-radius: 20px; border-left: 4px solid #b45f3b;">
           <h3 style="color: #b45f3b;"><i class="fas fa-minus-circle"></i> Минусы</h3>
           <ul style="margin-top: 0.5rem;">
             <li>🦴 Высокая нагрузка на спину, шею, кисти (риск профзаболеваний)</li>
@@ -55,60 +54,52 @@ const pagesData = {
           </ul>
         </div>
       </div>
-
       <div class="task-box">
         <strong><i class="fas fa-clipboard-list"></i> Задание (выполните в тетради):</strong><br>
         Напишите 3 личные причины, почему вы выбираете эту профессию, и 3 способа, как вы будете справляться с минусами (например, физкультура, маска, сменная обувь).
       </div>
-
       <div class="note-box">
         <strong><i class="fas fa-chart-line"></i> Реалии рынка:</strong><br>
         • Средний чек мастера в салоне — 2500–4000 ₽ (с покрытием).<br>
         • Самозанятый мастер зарабатывает на 40–60% больше за счёт отсутствия отчислений салону.<br>
         • Спрос на мастеров растёт на 15–20% в год (данные hh.ru).
       </div>
-
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example1" title="Реалии профессии"></iframe>
+        <iframe src="https://www.youtube.com/embed/example1" title="Реалии профессии" allowfullscreen loading="lazy"></iframe>
         <p style="margin-top: 0.5rem;">🎥 Видеоинтервью с топ-мастером о реальной жизни в индустрии</p>
       </div>
     `
   },
-  2: { 
-    title: "Виды маникюра", 
+  2: {
+    title: "Виды маникюра",
     content: `
       <h2>📜 Виды маникюра: какой выбрать новичку?</h2>
       <p>Существует 4 основные техники обработки ногтей и кутикулы. Каждая имеет свои показания, плюсы и минусы. Идеальный мастер владеет всеми, но начинать лучше с одного.</p>
-
-      <table style="width:100%; border-collapse: collapse; margin: 1.5rem 0;">
-        <thead>
-          <tr style="background: #2a2a2a; color: #d4af6a;">
-            <th style="padding: 10px; border: 1px solid #d9ae6a;">Вид</th>
-            <th style="padding: 10px; border: 1px solid #d9ae6a;">Описание</th>
-            <th style="padding: 10px; border: 1px solid #d9ae6a;">Кому подходит</th>
-            <th style="padding: 10px; border: 1px solid #d9ae6a;">Сложность для новичка</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td style="padding: 8px; border: 1px solid #d9ae6a">Классический (обрезной)</td><td>Размягчение в ванночке, срез кутикулы ножницами/кусачками</td><td>Плотная, сухая кутикула; мужчины; запущенные руки</td><td>🟡 Средняя (нужен навык среза)</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #d9ae6a;">Европейский (необрезной)</td><td>Ремувер, апельсиновая палочка, без среза</td><td>Тонкая кутикула, новички, чувствительная кожа</td><td>🟢 Легко (безопасно)</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #d9ae6a;">Аппаратный</td><td>Сухая обработка фрезами, без замачивания</td><td>Проблемные ногти, гипергидроз, экономия времени</td><td>🔴 Высокая (нужна скорость и фрезы)</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #d9ae6a;">Комбинированный</td><td>Аппарат + доработка кусачками</td><td>Все типы, золотая середина</td><td>🟡 Средняя</td></tr>
-        </tbody>
-      </table>
-
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr style="background: #2a2a2a; color: #d4af6a;">
+              <th>Вид</th><th>Описание</th><th>Кому подходит</th><th>Сложность для новичка</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Классический (обрезной)</td><td>Размягчение в ванночке, срез кутикулы ножницами/кусачками</td><td>Плотная, сухая кутикула; мужчины; запущенные руки</td><td>🟡 Средняя (нужен навык среза)</td></tr>
+            <tr><td>Европейский (необрезной)</td><td>Ремувер, апельсиновая палочка, без среза</td><td>Тонкая кутикула, новички, чувствительная кожа</td><td>🟢 Легко (безопасно)</td></tr>
+            <tr><td>Аппаратный</td><td>Сухая обработка фрезами, без замачивания</td><td>Проблемные ногти, гипергидроз, экономия времени</td><td>🔴 Высокая (нужна скорость и фрезы)</td></tr>
+            <tr><td>Комбинированный</td><td>Аппарат + доработка кусачками</td><td>Все типы, золотая середина</td><td>🟡 Средняя</td></tr>
+          </tbody>
+        </table>
+      </div>
       <h3>Какой вид учить первым?</h3>
       <p>Новичкам рекомендуют начать с <strong>европейского (необрезного)</strong> – он безопасен и позволяет привыкнуть к клиенту. Затем осваивают классику, а после – аппарат. Комбинированный – это симбиоз, к нему приходят после уверенного владения обоими методами.</p>
-
       <div class="task-box">
         <strong><i class="fas fa-search"></i> Задание на неделю:</strong><br>
-        1. Посмотрите 3 видео каждого вида маникюра на YouTube (укажите источники).<br>
-        2. Напишите для себя алгоритм: какой вид вы будете осваивать в первую очередь и почему.<br>
+        1. Посмотрите 3 видео каждого вида маникюра на YouTube.<br>
+        2. Напишите, какой вид вы будете осваивать в первую очередь и почему.<br>
         3. Попробуйте сделать европейский маникюр себе на одну руку (только ремувером и палочкой).
       </div>
-
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example2" title="Виды маникюра"></iframe>
+        <iframe src="https://www.youtube.com/embed/example2" title="Виды маникюра" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Наглядное сравнение 4 техник (видео от международного тренера)</p>
       </div>
     `
@@ -160,7 +151,7 @@ const pagesData = {
         <li><strong>Ногтевое ложе</strong> – ткань под пластиной, богатая капиллярами. При травме даёт кровотечение.</li>
       </ul>
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example3" title="Анатомия ногтя"></iframe>
+        <iframe src="https://www.youtube.com/embed/example3" title="Анатомия ногтя" allowfullscreen loading="lazy"></iframe>
         <p>🎥 3D-модель ногтя и зоны, которые нельзя задевать фрезой</p>
       </div>
       <div class="note-box">
@@ -209,7 +200,7 @@ const pagesData = {
         <li><strong>Перерывы и разминка</strong> – каждые 45-60 минут делайте 5-минутную гимнастику для шеи, плеч и кистей.</li>
       </ul>
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example4" title="Упражнения для мастера маникюра"></iframe>
+        <iframe src="https://www.youtube.com/embed/example4" title="Упражнения для мастера маникюра" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Комплекс упражнений от физиотерапевта для профилактики болей в спине и руках</p>
       </div>
       <div class="task-box">
@@ -242,7 +233,6 @@ const pagesData = {
         <strong>📋 Скрипт вежливого отказа</strong><br>
         Составьте фразу, которой вы откажете клиенту с признаками грибка. Пример: <em>«К сожалению, я не могу сделать вам маникюр, так как вижу изменения ногтевой пластины, похожие на грибок. Это небезопасно для вас и для других клиентов. Рекомендую обратиться к дерматологу, а после лечения – я с радостью вас приму».</em>
       </div>
-      
     `
   },
   8: {
@@ -250,38 +240,36 @@ const pagesData = {
     content: `
       <h2>Классический (обрезной) маникюр: пошаговое руководство</h2>
       <p>Классический маникюр – это техника, при которой кутикула удаляется механически с помощью кусачек или ножниц после распаривания рук. Подходит для грубой, плотной кутикулы и большого количества заусенцев.</p>
-      
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example5" title="Классический маникюр"></iframe>
+        <iframe src="https://www.youtube.com/embed/example5" title="Классический маникюр" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Видеоурок: пошаговый классический маникюр с объяснением техники безопасности</p>
       </div>
-
       <h3>Пошаговый алгоритм</h3>
-      <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
-        <thead>
-          <tr><th style="border: 1px solid #d9ae6a; padding: 8px; background: rgba(217,174,106,0.2);">Шаг</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Действие</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Важные детали</th></tr>
-        </thead>
-        <tbody>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">1</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Обеззараживание рук клиента и мастера</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Спрей или гель с 70% спиртом</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">2</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Снятие лака (если есть)</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Безацетоновая жидкость</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">3</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Придание формы ногтям пилкой 180 грит</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Движения в одну сторону, не пилите углы глубоко</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">4</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Ванночка с тёплой водой + мыло/морская соль (5-7 минут)</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Температура 38-40°C, можно добавить антисептик</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">5</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Отодвигание кутикулы пушером</td><td style="border: 1px solid #d9ae6a; padding: 8px;">От центра к краям, без сильного нажима</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">6</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Срез кутикулы и птеригия кусачками</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Техника «одной точки»: не отрывая инструмент, непрерывная полоска</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">7</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Удаление заусенцев</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Кусачки с острыми кончиками, захват под корень</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">8</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Очистка ногтевой пластины бафом 240/400</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Снять глянец, не перепиливать</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">9</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Нанесение увлажняющего масла или крема</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Завершающий уход</td></tr>
-        </tbody>
-      </table>
-
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Шаг</th><th>Действие</th><th>Важные детали</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Обеззараживание рук клиента и мастера</td><td>Спрей или гель с 70% спиртом</td></tr>
+            <tr><td>2</td><td>Снятие лака (если есть)</td><td>Безацетоновая жидкость</td></tr>
+            <tr><td>3</td><td>Придание формы ногтям пилкой 180 грит</td><td>Движения в одну сторону, не пилите углы глубоко</td></tr>
+            <tr><td>4</td><td>Ванночка с тёплой водой + мыло/морская соль (5-7 минут)</td><td>Температура 38-40°C, можно добавить антисептик</td></tr>
+            <tr><td>5</td><td>Отодвигание кутикулы пушером</td><td>От центра к краям, без сильного нажима</td></tr>
+            <tr><td>6</td><td>Срез кутикулы и птеригия кусачками</td><td>Техника «одной точки»: не отрывая инструмент, непрерывная полоска</td></tr>
+            <tr><td>7</td><td>Удаление заусенцев</td><td>Кусачки с острыми кончиками, захват под корень</td></tr>
+            <tr><td>8</td><td>Очистка ногтевой пластины бафом 240/400</td><td>Снять глянец, не перепиливать</td></tr>
+            <tr><td>9</td><td>Нанесение увлажняющего масла или крема</td><td>Завершающий уход</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="note-box">
         <strong>⚠️ Частые ошибки новичков:</strong><br>
         - Порезы из-за тупых кусачек или неправильного угла.<br>
         - Заломы (неполное срезание кутикулы, остаются «бахрома»).<br>
         - Перепил боковых валиков – вызывает боль и воспаление.<br>
-        <span class="animated-icon pulse">🔧</span> <em>Совет: всегда проверяйте остроту инструментов на салфетке перед работой.</em>
+        <em>Совет: всегда проверяйте остроту инструментов на салфетке перед работой.</em>
       </div>
-
       <div class="task-box">
         <strong>✂️ Практическое задание:</strong><br>
         Отработайте классический маникюр на силиконовой руке или на модели (подруге). Сделайте 3 подхода, фиксируя время каждого этапа. Сравните: на каком шаге вы тратите больше всего времени? Улучшите технику.
@@ -293,26 +281,25 @@ const pagesData = {
     content: `
       <h2>Аппаратный маникюр: сухая техника с фрезами</h2>
       <p>Аппаратный маникюр выполняется на сухой коже без распаривания. Фрезы вращаются со скоростью 10–30 тыс. об/мин и аккуратно снимают кутикулу, огрубевшую кожу, заусенцы. Техника требует навыка, но даёт идеально гладкий результат без порезов.</p>
-      
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example6" title="Аппаратный маникюр"></iframe>
+        <iframe src="https://www.youtube.com/embed/example6" title="Аппаратный маникюр" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Мастер-класс: работа фрезами на разных скоростях</p>
       </div>
-
       <h3>Типы фрез и их назначение</h3>
-      <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
-        <thead>
-          <tr><th style="border: 1px solid #d9ae6a; padding: 8px; background: rgba(217,174,106,0.2);">Фреза</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Форма</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Применение</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Скорость (об/мин)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Пламя</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Вытянутая, конусная</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Удаление кутикулы, обработка синусов</td><td style="border: 1px solid #d9ae6a; padding: 8px;">10–15 тыс.</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Шар</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Сферическая</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Очистка боковых пазух, удаление птеригия</td><td style="border: 1px solid #d9ae6a; padding: 8px;">8–12 тыс.</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Конус</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Конус с закруглённым концом</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Обработка боковых валиков, ногтевых пазух</td><td style="border: 1px solid #d9ae6a; padding: 8px;">10–15 тыс.</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Цилиндр</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Прямой цилиндр</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Снятие гель-лака, выравнивание поверхности</td><td style="border: 1px solid #d9ae6a; padding: 8px;">20–25 тыс.</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Огранённый конус</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Конус с насечками</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Удаление мозолей, огрубевшей кожи на стопах</td><td style="border: 1px solid #d9ae6a; padding: 8px;">15–20 тыс.</td></tr>
-        </tbody>
-      </table>
-
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Фреза</th><th>Форма</th><th>Применение</th><th>Скорость (об/мин)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Пламя</td><td>Вытянутая, конусная</td><td>Удаление кутикулы, обработка синусов</td><td>10–15 тыс.</td></tr>
+            <tr><td>Шар</td><td>Сферическая</td><td>Очистка боковых пазух, удаление птеригия</td><td>8–12 тыс.</td></tr>
+            <tr><td>Конус</td><td>Конус с закруглённым концом</td><td>Обработка боковых валиков, ногтевых пазух</td><td>10–15 тыс.</td></tr>
+            <tr><td>Цилиндр</td><td>Прямой цилиндр</td><td>Снятие гель-лака, выравнивание поверхности</td><td>20–25 тыс.</td></tr>
+            <tr><td>Огранённый конус</td><td>Конус с насечками</td><td>Удаление мозолей, огрубевшей кожи на стопах</td><td>15–20 тыс.</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="note-box">
         <strong>⚙️ Правила работы аппаратом:</strong><br>
         • Фреза всегда вращается от центра ногтя к краям (в одном направлении).<br>
@@ -321,15 +308,11 @@ const pagesData = {
         • Для тонкой кутикулы используйте керамические фрезы, для грубой – металлические.<br>
         • После каждого клиента фрезы дезинфицируются и стерилизуются.
       </div>
-
       <div class="task-box">
         <strong>🔄 Практическое задание:</strong><br>
         На типсе или апельсине отработайте движения каждой фрезой. Засеките время: сколько секунд вам нужно, чтобы обработать один ноготь. Повторяйте упражнение до автоматизма. Затем попробуйте на силиконовой руке.
       </div>
-
-      <div class="animated-icon pulse" style="margin-top: 1rem; text-align: center;">
-        ⚡ <em>Совет: начинайте с минимальных оборотов (8 000 об/мин) и постепенно увеличивайте скорость по мере уверенности.</em>
-      </div>
+      <p style="text-align:center; margin-top:1rem;"><em>⚡ Совет: начинайте с минимальных оборотов (8 000 об/мин) и постепенно увеличивайте скорость по мере уверенности.</em></p>
     `
   },
   10: {
@@ -337,12 +320,10 @@ const pagesData = {
     content: `
       <h2>Комбинированный маникюр: лучшее из двух миров</h2>
       <p>Эта техника объединяет аппаратный и классический методы. Основную кутикулу и ороговевшую кожу убирают фрезой, а затем дорабатывают кусачками для удаления оставшихся нитей птеригия и заусенцев. Это самый безопасный и эстетичный вариант для большинства клиентов.</p>
-      
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example6" title="Комбинированный маникюр"></iframe>
+        <iframe src="https://www.youtube.com/embed/example6" title="Комбинированный маникюр" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Пошаговое видео: как правильно сочетать аппарат и кусачки</p>
       </div>
-
       <h3>Алгоритм комбинированной обработки</h3>
       <ol style="margin-bottom: 1rem;">
         <li><strong>Подготовка:</strong> антисептик, снятие лака, придание формы пилкой.</li>
@@ -350,17 +331,17 @@ const pagesData = {
         <li><strong>Ручная доработка:</strong> кусачками аккуратно срезать остатки птеригия и мелкие заусенцы.</li>
         <li><strong>Финиш:</strong> бафом снять глянец с ногтевой пластины, нанести масло на кутикулу.</li>
       </ol>
-
-      <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
-        <thead><tr><th style="border: 1px solid #d9ae6a; padding: 8px; background: rgba(217,174,106,0.2);">Этап</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Инструмент</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Действие</th></tr></thead>
-        <tbody>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">1</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Фреза пламя</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Приподнять кутикулу, убрать основной слой</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">2</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Фреза шар</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Очистить синусы, удалить птеригий</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">3</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Кусачки</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Срезать оставшиеся нити кутикулы и заусенцы</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">4</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Баф</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Шлифовка ногтевой пластины</td></tr>
-        </tbody>
-      </table>
-
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Этап</th><th>Инструмент</th><th>Действие</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Фреза пламя</td><td>Приподнять кутикулу, убрать основной слой</td></tr>
+            <tr><td>2</td><td>Фреза шар</td><td>Очистить синусы, удалить птеригий</td></tr>
+            <tr><td>3</td><td>Кусачки</td><td>Срезать оставшиеся нити кутикулы и заусенцы</td></tr>
+            <tr><td>4</td><td>Баф</td><td>Шлифовка ногтевой пластины</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="note-box">
         <strong>✅ Преимущества комби:</strong><br>
         - Минимальный риск порезов (аппарат убирает основную массу, кусачками работаете точечно).<br>
@@ -368,10 +349,9 @@ const pagesData = {
         - Подходит для всех типов кутикулы.<br>
         - Быстрее, чем чисто классический метод.
       </div>
-
       <div class="task-box">
         <strong>🧪 Практика:</strong><br>
-        Выполните комбинированный маникюр на трёх разных моделях (с разной степенью огрубения кутикулы). Запишите, сколько времени занял каждый этап. Сравните с классикой и аппаратом – сделайте выводы.
+        Выполните комбинированный маникюр на трёх разных моделях. Запишите, сколько времени занял каждый этап. Сравните с классикой и аппаратом – сделайте выводы.
       </div>
     `
   },
@@ -380,12 +360,10 @@ const pagesData = {
     content: `
       <h2>Подготовка ногтевой пластины к гель-лаку</h2>
       <p>Качественная подготовка – залог долговечности покрытия. 90% отслоек происходят из-за ошибок на этом этапе. Ниже – профессиональный протокол.</p>
-      
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example7" title="Подготовка ногтей"></iframe>
+        <iframe src="https://www.youtube.com/embed/example7" title="Подготовка ногтей" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Как правильно обезжирить, загрунтовать и избежать сколов</p>
       </div>
-
       <h3>Чек-лист подготовки (сохраните себе)</h3>
       <ul>
         <li><strong>Дегидратор</strong> – наносится на всю ногтевую пластину, удаляет влагу и жир. Время высыхания 30 сек.</li>
@@ -393,19 +371,14 @@ const pagesData = {
         <li><strong>Снятие глянца</strong> – бафом 240/400 грит убрать блеск с пластины, не нарушая структуру. Движения лёгкие, без нажима.</li>
         <li><strong>Обезжиривание (клинер)</strong> – финальная очистка перед базой. Удаляет пыль и остатки праймера.</li>
       </ul>
-
       <div class="note-box">
         <strong>📌 Важно:</strong> нельзя касаться подготовленного ногтя пальцами – оставьте жирные следы. Всегда работайте в перчатках и используйте безворсовые салфетки.
       </div>
-
       <div class="task-box">
         <strong>✅ Задание:</strong><br>
-        На 5 типсах выполните полный цикл подготовки: дегидратор → праймер → баф → клинер. Проверьте результат: нанесите каплю воды – она должна растекаться равномерно, без образования шариков. Если вода собирается в шарики – пластина плохо обезжирена.
+        На 5 типсах выполните полный цикл подготовки: дегидратор → праймер → баф → клинер. Проверьте результат: нанесите каплю воды – она должна растекаться равномерно, без образования шариков.
       </div>
-
-      <div class="animated-icon pulse" style="text-align: center;">
-        💧 <em>Секрет профи: перед нанесением праймера подержите руку клиента под лампой 10 секунд – это уберёт остаточную влагу.</em>
-      </div>
+      <p style="text-align:center;"><em>💧 Секрет профи: перед нанесением праймера подержите руку клиента под лампой 10 секунд – это уберёт остаточную влагу.</em></p>
     `
   },
   12: {
@@ -413,29 +386,27 @@ const pagesData = {
     content: `
       <h2>Выбор базы и топа: каучук, левеллер, топ без дисперсии</h2>
       <p>База и топ – основа вашего покрытия. От их качества и совместимости зависит, сколько дней продержится маникюр. Разберём основные виды.</p>
-      
       <h3>Виды баз</h3>
-      <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
-        <thead><tr><th style="border: 1px solid #d9ae6a; padding: 8px; background: rgba(217,174,106,0.2);">Тип базы</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Свойства</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Для каких ногтей</th></tr></thead>
-        <tbody>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Обычная (жидкая)</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Тонкий слой, быстро сохнет, плохо выравнивает</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Ровные, здоровые ногти</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Каучуковая (резиновая)</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Плотная, эластичная, хорошо выравнивает, не течёт</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Тонкие, ломкие, волнистые ногти</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Левеллер (густая)</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Саморастекается, создаёт идеально ровную поверхность</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Сильно искривлённые ногти, архитектура</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Для проблемных ногтей</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Содержит протеины, витамины, укрепляет пластину</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Расслоение, тонкость, аллергия</td></tr>
-        </tbody>
-      </table>
-
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Тип базы</th><th>Свойства</th><th>Для каких ногтей</th></tr></thead>
+          <tbody>
+            <tr><td>Обычная (жидкая)</td><td>Тонкий слой, быстро сохнет, плохо выравнивает</td><td>Ровные, здоровые ногти</td></tr>
+            <tr><td>Каучуковая (резиновая)</td><td>Плотная, эластичная, хорошо выравнивает, не течёт</td><td>Тонкие, ломкие, волнистые ногти</td></tr>
+            <tr><td>Левеллер (густая)</td><td>Саморастекается, создаёт идеально ровную поверхность</td><td>Сильно искривлённые ногти, архитектура</td></tr>
+            <tr><td>Для проблемных ногтей</td><td>Содержит протеины, витамины, укрепляет пластину</td><td>Расслоение, тонкость, аллергия</td></tr>
+          </tbody>
+        </table>
+      </div>
       <h3>Виды топов</h3>
       <ul>
         <li><strong>Глянцевый топ</strong> – классический блеск. Бывает с дисперсионным слоем (требует снятия липкости) и без дисперсии (финишный).</li>
         <li><strong>Матовый топ</strong> – придаёт бархатистую поверхность. Наносится тонким слоем, полимеризуется на 30 секунд дольше.</li>
         <li><strong>Топ для втирки</strong> – не липкий, используется как подложка под пигменты.</li>
       </ul>
-
       <div class="note-box">
         <strong>💡 Совет:</strong> всегда используйте базу и топ одной марки – они лучше совмещаются. При переходе на другой бренд делайте тест на типсе: нет ли пузырей, сколов, отслоек.
       </div>
-
       <div class="task-box">
         <strong>🧪 Эксперимент:</strong><br>
         Возьмите три типса. На первый нанесите обычную базу, на второй – каучуковую, на третий – левеллер. Сверху одинаковый топ. После полимеризации оцените гладкость и блеск. Запишите свои наблюдения.
@@ -447,21 +418,18 @@ const pagesData = {
     content: `
       <h2>Идеальное покрытие гель-лаком: сотовая техника и герметизация</h2>
       <p>Главная проблема новичков – заливы на кутикулу и боковые валики, пузыри, неравномерный слой. Овладев правильной техникой, вы будете получать идеальное покрытие с первого раза.</p>
-      
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example7" title="Нанесение гель-лака"></iframe>
+        <iframe src="https://www.youtube.com/embed/example7" title="Нанесение гель-лака" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Мастер-класс: сотовая техника и секрет герметизации торца</p>
       </div>
-
       <h3>Пошаговая инструкция</h3>
       <ol>
-        <li><strong>База</strong> – тонкий слой, не доходя до кутикулы 0.5 мм. Полимеризация 30-60 сек (зависит от лампы).</li>
+        <li><strong>База</strong> – тонкий слой, не доходя до кутикулы 0.5 мм. Полимеризация 30-60 сек.</li>
         <li><strong>Цвет (1-й слой)</strong> – используйте сотовую технику: каплю лака растягивайте от центра к краям, формируя «соту». Торец ногтя запечатывайте (проведите кистью по спилу).</li>
         <li><strong>Полимеризация</strong> – 30-60 сек. Не передерживайте – некоторые лаки становятся хрупкими.</li>
         <li><strong>Цвет (2-й слой)</strong> – аналогично, для плотности. Если лак полупрозрачный, может потребоваться 3 слоя.</li>
         <li><strong>Топ</strong> – тонкий слой, запечатываете торец. Полимеризация 60 сек.</li>
       </ol>
-
       <div class="note-box">
         <strong>⚠️ Частые ошибки:</strong><br>
         • Слишком толстый слой – образуются пузыри и волны.<br>
@@ -469,15 +437,11 @@ const pagesData = {
         • Попадание лака на кутикулу – отслойка и заломы.<br>
         • Недостаточная полимеризация – аллергия и липкость.
       </div>
-
       <div class="task-box">
         <strong>💅 Практика:</strong><br>
         На типсах или на себе отработайте нанесение 3 цветов: классический красный, пастельный, тёмный (бордо). Добейтесь идеальной гладкости и отсутствия заливов. Сделайте макро-фото каждого этапа.
       </div>
-
-      <div class="animated-icon pulse" style="text-align: center;">
-        🖌️ <em>Лайфхак: если лак затек на кутикулу, не пытайтесь убрать его ватной палочкой – это испортит край. Используйте тонкую кисть, смоченную в клинере.</em>
-      </div>
+      <p style="text-align:center; margin-top:1rem;"><em>🖌️ Лайфхак: если лак затек на кутикулу, используйте тонкую кисть, смоченную в клинере.</em></p>
     `
   },
   14: {
@@ -485,22 +449,21 @@ const pagesData = {
     content: `
       <h2>Выравнивание ногтевой пластины: левеллер и архитектура</h2>
       <p>Многие клиенты имеют волнистые, бугристые ногти или ногти с «ямками» (онихорексис). Выравнивание позволяет создать идеально ровную поверхность для покрытия и исправить форму.</p>
-      
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example8" title="Выравнивание ногтей"></iframe>
+        <iframe src="https://www.youtube.com/embed/example8" title="Выравнивание ногтей" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Как использовать левеллер и строить архитектуру без наращивания</p>
       </div>
-
       <h3>Способы выравнивания</h3>
-      <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
-        <thead><tr><th style="border: 1px solid #d9ae6a; padding: 8px; background: rgba(217,174,106,0.2);">Метод</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Инструмент</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Особенности</th></tr></thead>
-        <tbody>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Левеллер (густая база)</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Кисть, апельсиновая палочка</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Наносится каплей, саморастекается, создаёт идеальную плоскость</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Каучуковая база</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Кисть</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Хорошо заполняет мелкие неровности, даёт эластичность</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Архитектурное выравнивание</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Формы, топ или акригель</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Исправляет сильные искривления, создаёт новый свод</td></tr>
-        </tbody>
-      </table>
-
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Метод</th><th>Инструмент</th><th>Особенности</th></tr></thead>
+          <tbody>
+            <tr><td>Левеллер (густая база)</td><td>Кисть, апельсиновая палочка</td><td>Наносится каплей, саморастекается, создаёт идеальную плоскость</td></tr>
+            <tr><td>Каучуковая база</td><td>Кисть</td><td>Хорошо заполняет мелкие неровности, даёт эластичность</td></tr>
+            <tr><td>Архитектурное выравнивание</td><td>Формы, топ или акригель</td><td>Исправляет сильные искривления, создаёт новый свод</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="note-box">
         <strong>📐 Алгоритм работы с левеллером:</strong><br>
         1. Подготовить ноготь (база, праймер).<br>
@@ -509,10 +472,9 @@ const pagesData = {
         4. Полимеризовать 60 секунд.<br>
         5. При необходимости повторить на проблемных участках.
       </div>
-
       <div class="task-box">
         <strong>📸 Задание:</strong><br>
-        Найдите модель с волнистыми ногтями. Сделайте фото ДО и ПОСЛЕ выравнивания левеллером. Зафиксируйте, сколько слоёв потребовалось. Оцените гладкость на ощупь.
+        Найдите модель с волнистыми ногтями. Сделайте фото ДО и ПОСЛЕ выравнивания левеллером. Зафиксируйте, сколько слоёв потребовалось.
       </div>
     `
   },
@@ -521,78 +483,65 @@ const pagesData = {
     content: `
       <h2>Френч, градиент, втирка – дизайны для старта</h2>
       <p>Чтобы зарабатывать уже на первых клиентах, достаточно освоить три базовых дизайна. Они популярны, выполняются быстро и не требуют сложного оборудования.</p>
-      
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example8" title="Базовые дизайны"></iframe>
+        <iframe src="https://www.youtube.com/embed/example8" title="Базовые дизайны" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Видеоурок: френч тремя способами, градиент губкой, втирка без комков</p>
       </div>
-
       <h3>1. Классический френч</h3>
       <ul>
         <li><strong>Инструменты:</strong> белый гель-лак, тонкая кисть, трафареты (для новичков).</li>
-        <li><strong>Техника:</strong> нанести основу (бежевый или прозрачный), затем прорисовать улыбку тонкой кистью. Для идеальной линии можно использовать трафареты или гель-краску.</li>
+        <li><strong>Техника:</strong> нанести основу (бежевый или прозрачный), затем прорисовать улыбку тонкой кистью.</li>
         <li><strong>Лунный френч</strong> – инверсия: белый цвет у кутикулы, основной тон на остальной пластине.</li>
       </ul>
-
       <h3>2. Градиент (омбре)</h3>
       <ul>
         <li><strong>Способ с губкой:</strong> нанести два цвета полосками на спонж, притампонировать на ноготь. Закрепить топом.</li>
         <li><strong>Способ аэрографом или кистью:</strong> более плавный переход, но требует сноровки.</li>
       </ul>
-
       <h3>3. Втирка (зеркальный блеск)</h3>
       <ul>
         <li><strong>База:</strong> наносится чёрный или тёмный гель-лак (для яркого эффекта).</li>
         <li><strong>Втирание:</strong> безворсовым аппликатором или пальцем втираем пигмент до зеркального блеска.</li>
         <li><strong>Фиксация:</strong> топ без дисперсии, полимеризация.</li>
       </ul>
-
       <div class="note-box">
         <strong>✨ Трендовые вариации:</strong><br>
         • Френч с цветной улыбкой (красный, чёрный, металлик).<br>
         • Градиент в пастельных тонах (молочный + лаванда).<br>
         • Втирка «хамелеон» (меняет цвет от угла).
       </div>
-
       <div class="task-box">
         <strong>🎨 Практическое задание:</strong><br>
         Выполните все три дизайна на типсах или на своих ногтях. Сделайте качественные фото (дневной свет, чистый фон). Это ваше первое портфолио.
       </div>
-
-      <div class="animated-icon pulse" style="text-align: center;">
-        🌈 <em>Совет: для градиента используйте спонж для теней – он мягче и даёт более плавный переход.</em>
-      </div>
+      <p style="text-align:center;"><em>🌈 Совет: для градиента используйте спонж для теней – он мягче и даёт более плавный переход.</em></p>
     `
   },
   16: {
     title: "Тренды 2026",
     content: `
       <h2>Тренды маникюра 2026: что будет в моде</h2>
-      <p>Мир ногтевого дизайна постоянно меняется. Чтобы быть востребованным мастером, нужно отслеживать актуальные техники и цветовые решения. Вот главные тренды сезона 2026, которые будут доминировать.</p>
-      
+      <p>Мир ногтевого дизайна постоянно меняется. Чтобы быть востребованным мастером, нужно отслеживать актуальные техники и цветовые решения. Вот главные тренды сезона 2026.</p>
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example9" title="Тренды маникюра 2026"></iframe>
+        <iframe src="https://www.youtube.com/embed/example9" title="Тренды маникюра 2026" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Обзор топ-10 трендов от ведущих нейл-стилистов</p>
       </div>
-
       <h3>1. Молочный маникюр с размытием (Soft Blur)</h3>
-      <p>Полупрозрачное молочное покрытие с эффектом «дымки». Создаётся с помощью гель-лака молочного оттенка и растушёвки кистью-веером или спонжем. Идеально сочетается с нежными пастельными разводами.</p>
-      <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
-        <thead><tr><th style="border: 1px solid #d9ae6a; padding: 8px; background: rgba(217,174,106,0.2);">Что нужно</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Техника</th></tr></thead>
-        <tbody>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Молочный гель-лак, белый, кисть-веер</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Нанести базу, затем молочный слой, не просушивая – добавить капли белого и растушевать веером</td></tr>
-        </tbody>
-      </table>
-
+      <p>Полупрозрачное молочное покрытие с эффектом «дымки». Создаётся с помощью гель-лака молочного оттенка и растушёвки кистью-веером или спонжем.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Что нужно</th><th>Техника</th></tr></thead>
+          <tbody>
+            <tr><td>Молочный гель-лак, белый, кисть-веер</td><td>Нанести базу, затем молочный слой, не просушивая – добавить капли белого и растушевать веером</td></tr>
+          </tbody>
+        </table>
+      </div>
       <h3>2. Микро-бисер (кавиарный маникюр)</h3>
       <p>Мелкие бусины или акриловые шарики, выложенные в узор или хаотично. Возвращение 3D-текстур в минималистичном исполнении.</p>
-      
       <h3>3. Стеклянные ногти (Glass Nails)</h3>
-      <p>Используется тонкая фольга или слюда, вкраплённая в топ. Создаёт эффект битого стекла, переливающегося на свету. Техника: нанести базу, в сырой слой выложить кусочки фольги, зафиксировать топом.</p>
-      
+      <p>Используется тонкая фольга или слюда, вкраплённая в топ. Создаёт эффект битого стекла, переливающегося на свету.</p>
       <h3>4. Негативное пространство (Negative Space)</h3>
       <p>Участки ногтя остаются непокрытыми лаком, создавая графичный рисунок. Сочетается с тонкими линиями, геометрией, металлическими акцентами.</p>
-
       <div class="note-box">
         <strong>🔥 Ещё тренды:</strong><br>
         • Асимметричный дизайн (разный рисунок на разных руках).<br>
@@ -600,14 +549,9 @@ const pagesData = {
         • Акварельные разводы (кисть + гель-краска, растушёвка спонжем).<br>
         • Минималистичные наклейки (тонкие линии, точки, абстракция).
       </div>
-
       <div class="task-box">
         <strong>✨ Задание:</strong><br>
         Выберите один тренд из списка и выполните его на типсах или свободной руке. Сфотографируйте результат в хорошем освещении. Это войдёт в ваше портфолио.
-      </div>
-
-      <div class="animated-icon pulse" style="text-align: center;">
-        💎 <em>Совет: следите за хештегами #nailtrends2026 в Instagram – там появляются свежие идеи каждый месяц.</em>
       </div>
     `
   },
@@ -615,38 +559,35 @@ const pagesData = {
     title: "Упражнения для рук",
     content: `
       <h2>Как набить руку: упражнения для новичка и практика моторики</h2>
-      <p>Мастерство маникюра на 70% зависит от мышечной памяти и мелкой моторики. Даже если вы знаете всю теорию, без регулярных тренировок рука будет дрожать, а линии – кривыми. Вот комплекс упражнений, который поможет вам стать уверенным специалистом.</p>
-      
+      <p>Мастерство маникюра на 70% зависит от мышечной памяти и мелкой моторики. Даже если вы знаете всю теорию, без регулярных тренировок рука будет дрожать, а линии – кривыми.</p>
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example9" title="Упражнения для мастера"></iframe>
+        <iframe src="https://www.youtube.com/embed/example9" title="Упражнения для мастера" allowfullscreen loading="lazy"></iframe>
         <p>🎥 15-минутная тренировка для рук: стабильность, точность, скорость</p>
       </div>
-
       <h3>Базовые упражнения (ежедневно, 10-15 минут)</h3>
       <ul>
-        <li><strong>Рисование параллельных линий</strong> – на листе бумаги без линейки проводите линии на одинаковом расстоянии. Рука должна быть расслаблена, движение от локтя. Со временем линии станут ровными.</li>
+        <li><strong>Рисование параллельных линий</strong> – на листе бумаги без линейки проводите линии на одинаковом расстоянии. Рука должна быть расслаблена, движение от локтя.</li>
         <li><strong>Штриховка кругов и спиралей</strong> – рисуйте спирали, постепенно уменьшая радиус. Это тренирует вращательные движения, нужные для работы фрезой.</li>
-        <li><strong>Обводка контуров</strong> – распечатайте сложные узоры (цветы, вензеля) и обводите их, не отрывая инструмент (карандаш, кисть).</li>
+        <li><strong>Обводка контуров</strong> – распечатайте сложные узоры (цветы, вензеля) и обводите их, не отрывая инструмент.</li>
       </ul>
-
       <h3>Упражнения с фрезой (на апельсине или силиконовой руке)</h3>
-      <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
-        <thead><tr><th style="border: 1px solid #d9ae6a; padding: 8px; background: rgba(217,174,106,0.2);">Упражнение</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Фреза</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Цель</th></tr></thead>
-        <tbody>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Рисование кругов на апельсине</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Пламя</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Привыкнуть к весу аппарата, отработать круговые движения</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Обработка кожуры (снятие тонкого слоя)</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Конус</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Научиться регулировать нажим и угол</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">Чистка «синусов» на апельсине</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Шар</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Точечная работа в труднодоступных местах</td></tr>
-        </tbody>
-      </table>
-
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Упражнение</th><th>Фреза</th><th>Цель</th></tr></thead>
+          <tbody>
+            <tr><td>Рисование кругов на апельсине</td><td>Пламя</td><td>Привыкнуть к весу аппарата, отработать круговые движения</td></tr>
+            <tr><td>Обработка кожуры (снятие тонкого слоя)</td><td>Конус</td><td>Научиться регулировать нажим и угол</td></tr>
+            <tr><td>Чистка «синусов» на апельсине</td><td>Шар</td><td>Точечная работа в труднодоступных местах</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="note-box">
         <strong>⏱️ План тренировок на месяц:</strong><br>
         • 1-я неделя: рисование линий и кругов на бумаге – 10 мин/день.<br>
         • 2-я неделя: работа фрезой на апельсине – 15 мин/день.<br>
-        • 3-я неделя: комбинированные упражнения (бумага + апельсин) – 20 мин/день.<br>
+        • 3-я неделя: комбинированные упражнения – 20 мин/день.<br>
         • 4-я неделя: переход на силиконовую руку – полный цикл обработки.
       </div>
-
       <div class="task-box">
         <strong>✍️ Задание:</strong><br>
         Заведите дневник тренировок. Каждый день записывайте, сколько минут вы уделили упражнениям, и оценивайте свой прогресс по шкале от 1 до 10. Через месяц сравните результаты.
@@ -658,27 +599,26 @@ const pagesData = {
     content: `
       <h2>7 главных ошибок начинающих мастеров и как их исправить</h2>
       <p>Ошибки неизбежны на старте, но лучше учиться на чужих, чем на своих. Вот список самых частых промахов и конкретные способы их устранения.</p>
-      
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example10" title="Ошибки новичков"></iframe>
+        <iframe src="https://www.youtube.com/embed/example10" title="Ошибки новичков" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Разбор реальных работ учеников и их исправление</p>
       </div>
-
-      <table style="width:100%; border-collapse: collapse; margin: 1rem 0;">
-        <thead><tr><th style="border: 1px solid #d9ae6a; padding: 8px; background: rgba(217,174,106,0.2);">Ошибка</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Последствия</th><th style="border: 1px solid #d9ae6a; padding: 8px;">Исправление</th></tr></thead>
-        <tbody>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">1. Перепил ногтевой пластины</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Истончение, жжение, отслойка покрытия</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Используйте баф 240 грит, работайте без нажима, не пилите один участок дольше 2 секунд</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">2. Поднятие кутикулы фрезой (угол 90°)</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Травмы, заусенцы, боль</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Держите фрезу под углом 15-20°, двигайтесь от центра к краям</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">3. Пузырьки в топе</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Неровная поверхность, сколы</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Наносите топ очень тонким слоем, дайте стечь кисти, полимеризуйте в два этапа (30+30 сек)</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">4. Залив кутикулы гель-лаком</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Отслойка, заломы, неопрятный вид</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Оставляйте зазор 0.5 мм, при заливе сразу убирайте кистью смоченной в клинере</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">5. Не герметизация торца</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Сколы через 2-3 дня</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Каждый слой (база, цвет, топ) проходите по спилу ногтя кистью</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">6. Пересушивание ногтей под лампой</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Ломкость, расслоение</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Соблюдайте тайминг: база 30-60 сек, цвет 30 сек, топ 60 сек (для LED лампы)</td></tr>
-          <tr><td style="border: 1px solid #d9ae6a; padding: 8px;">7. Игнорирование подготовки ногтя</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Покрытие отваливается пластом</td><td style="border: 1px solid #d9ae6a; padding: 8px;">Всегда проходите полный цикл: дегидратор → праймер → баф → обезжиривание</td></tr>
-        </tbody>
-      </table>
-
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Ошибка</th><th>Последствия</th><th>Исправление</th></tr></thead>
+          <tbody>
+            <tr><td>1. Перепил ногтевой пластины</td><td>Истончение, жжение, отслойка покрытия</td><td>Используйте баф 240 грит, работайте без нажима</td></tr>
+            <tr><td>2. Поднятие кутикулы фрезой (угол 90°)</td><td>Травмы, заусенцы, боль</td><td>Держите фрезу под углом 15-20°, двигайтесь от центра к краям</td></tr>
+            <tr><td>3. Пузырьки в топе</td><td>Неровная поверхность, сколы</td><td>Наносите топ очень тонким слоем, полимеризуйте в два этапа (30+30 сек)</td></tr>
+            <tr><td>4. Залив кутикулы гель-лаком</td><td>Отслойка, заломы, неопрятный вид</td><td>Оставляйте зазор 0.5 мм, при заливе сразу убирайте кистью в клинере</td></tr>
+            <tr><td>5. Не герметизация торца</td><td>Сколы через 2-3 дня</td><td>Каждый слой (база, цвет, топ) проходите по спилу ногтя кистью</td></tr>
+            <tr><td>6. Пересушивание под лампой</td><td>Ломкость, расслоение</td><td>Соблюдайте тайминг: база 30-60 сек, цвет 30 сек, топ 60 сек</td></tr>
+            <tr><td>7. Игнорирование подготовки ногтя</td><td>Покрытие отваливается пластом</td><td>Всегда проходите: дегидратор → праймер → баф → обезжиривание</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="note-box">
-        <strong>📌 Бонус: чек-лист самопроверки перед сдачей работы клиенту</strong><br>
+        <strong>📌 Чек-лист самопроверки перед сдачей работы клиенту</strong><br>
         ✔️ Нет заливов на кутикулу и боковые валики.<br>
         ✔️ Торец запечатан (покрытие заходит на спил).<br>
         ✔️ Поверхность гладкая, без пузырей и ямок.<br>
@@ -686,38 +626,29 @@ const pagesData = {
         ✔️ Ногти одинаковой длины и формы.<br>
         ✔️ Клиенту комфортно, нет жжения или боли.
       </div>
-
       <div class="task-box">
         <strong>📝 Задание:</strong><br>
         Выполните маникюр на одной руке модели. Затем пройдите по чек-листу и отметьте, какие ошибки вы допустили. Напишите план исправления каждой ошибки. Повторите на другой руке – сравните результат.
       </div>
-
-      <div class="animated-icon pulse" style="text-align: center;">
-        🩺 <em>Совет: записывайте свои работы на видео – так вы увидите ошибки, которые не замечаете в процессе.</em>
-      </div>
     `
   },
   19: {
-    title: "Общение с клиентами: сервис и повышение чека",
+    title: "Сервис и общение",
     content: `
       <h2>Как превратить разового клиента в постоянного</h2>
       <p>Даже идеальный маникюр не удержит клиента, если общение было некомфортным. Научитесь слушать, предлагать и решать конфликты.</p>
-      
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example10" title="Сервис для мастеров"></iframe>
+        <iframe src="https://www.youtube.com/embed/example10" title="Сервис для мастеров" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Как отвечать на возражения и мягко повышать чек</p>
       </div>
-
       <h3>🗣 Карта клиента (обязательно!)</h3>
-      <p>Записывайте: имя, дату рождения, любимые покрытия, аллергии, технику маникюра (аппарат/классика), чувствительность. Используйте Google Таблицы или CRM-бот в Telegram. При следующем визите удивите клиента тем, что помните его предпочтения.</p>
-
+      <p>Записывайте: имя, дату рождения, любимые покрытия, аллергии, технику маникюра (аппарат/классика), чувствительность. Используйте Google Таблицы или CRM-бот в Telegram.</p>
       <h3>📈 Фразы, которые повышают чек</h3>
       <ul>
         <li><em>«Как вам толщина покрытия? Мы можем добавить уплотнение на 2 недели дольше»</em> (доп. услуга – укрепление).</li>
         <li><em>«Вижу, что кутикула суховата. Рекомендую горячее масло – это сделает руки ухоженными ещё на неделю»</em>.</li>
         <li><em>«Сейчас очень моден дизайн с втиркой. Хотите попробовать на одном пальчике? Это всего +300 ₽»</em>.</li>
       </ul>
-
       <h3>😌 Работа с негативом</h3>
       <p>Если клиент недоволен (отслойка, скол, травма):</p>
       <ol>
@@ -726,12 +657,10 @@ const pagesData = {
         <li>Предложите решение: бесплатная коррекция, скидка на следующую услугу, подарок (масло для кутикулы).</li>
         <li>Никогда не спорьте и не обесценивайте жалобу.</li>
       </ol>
-
       <div class="note-box">
         <strong>💡 Совет по записи:</strong><br>
         Используйте мессенджеры для напоминания о записи за 1 день. Это снижает количество невыходов на 70%. Также отправляйте фото готовой работы после визита – клиент будет возвращаться за новыми дизайнами.
       </div>
-
       <div class="task-box">
         <strong>📝 Задание:</strong><br>
         Составьте 5 фраз для консультации клиента (приветствие, выявление потребностей, предложение доп. услуги, прощание). Потренируйтесь перед зеркалом или запишите на диктофон.
@@ -739,23 +668,20 @@ const pagesData = {
     `
   },
   20: {
-    title: "Продвижение: как найти первых клиентов",
+    title: "Продвижение",
     content: `
       <h2>С нуля до записи на неделю вперёд</h2>
       <p>Многие мастера делают отличный маникюр, но сидят без клиентов, потому что не умеют себя продавать. Вот система продвижения для новичка с нулевым бюджетом.</p>
-      
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example11" title="Продвижение мастера"></iframe>
+        <iframe src="https://www.youtube.com/embed/example11" title="Продвижение мастера" allowfullscreen loading="lazy"></iframe>
         <p>🎥 Как снимать ногти и вести соцсети без дизайнера</p>
       </div>
-
       <h3>📸 Фото для портфолио – правило 3С</h3>
       <ul>
         <li><strong>Свет:</strong> только естественный (у окна) или кольцевая лампа 5500K.</li>
         <li><strong>Спиннер или фон:</strong> нейтральный (мрамор, дерево, белый хлопок).</li>
         <li><strong>Схема:</strong> крупный план (рука в кольце, с каким-то предметом – кофе, цветы).</li>
       </ul>
-
       <h3>🚀 Бесплатные каналы для старта</h3>
       <ul>
         <li><strong>Первые 5 моделей</strong> – бесплатно в обмен на фото и отзыв в соцсетях.</li>
@@ -763,11 +689,9 @@ const pagesData = {
         <li><strong>Городские паблики ВК/Telegram</strong> – договоритесь о взаимопиаре с визажистом или бровистом.</li>
         <li><strong>Instagram/Telegram-канал</strong> – публикуйте процесс, готовые работы, обучающие рилс.</li>
       </ul>
-
       <h3>💰 Расчёт стоимости услуги</h3>
       <p>Формула: (материалы + амортизация инструментов + ваше время × желаемая ставка) + 30% прибыли.<br>
-      Пример для классического маникюра: 150 руб (материалы) + 50 руб (амортизация) + 500 руб (час работы) = 700 руб + 30% = 910 руб. Округляем до 1000 руб.</p>
-
+      Пример: 150 руб (материалы) + 50 руб (амортизация) + 500 руб (час работы) = 700 руб + 30% = ~910 руб → округляем до 1000 руб.</p>
       <div class="task-box">
         <strong>🚀 Задание на неделю:</strong><br>
         1. Сделайте 5 качественных фото своих работ.<br>
@@ -775,11 +699,10 @@ const pagesData = {
         3. Напишите 5 подругам с предложением бесплатного маникюра под отзыв.<br>
         4. Создайте Telegram-канал и добавьте туда 20 знакомых.
       </div>
-
       <div style="text-align:center; margin-top: 2rem; animation: fadeUp 0.5s;">
         <i class="fas fa-certificate fa-3x" style="color: #d9ae6a; margin-bottom: 1rem; display: inline-block;"></i>
         <h3>Поздравляем с окончанием курса!</h3>
-        <p>Вы прошли 20 уроков. Теперь вы обладаете теорией и практическими навыками для старта. Нажмите кнопку, чтобы получить сертификат.</p>
+        <p>Вы прошли 20 уроков. Теперь вы обладаете теорией и практическими навыками для старта.</p>
         <button id="generateCertBtn" class="quiz-btn" style="margin-top: 1rem;">🎓 Получить сертификат</button>
       </div>
     `
@@ -788,29 +711,29 @@ const pagesData = {
 
 // ========== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ==========
 let visitedPages = JSON.parse(localStorage.getItem('nailProgress')) || [];
-let currentPage = parseInt(localStorage.getItem('currentCoursePage')) || 0;
+let currentPage  = parseInt(localStorage.getItem('currentCoursePage')) || 0;
 let sidebarCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
 
-// DOM элементы
-const teacherPageDiv = document.getElementById('teacherPage');
+// ========== DOM ==========
+const teacherPageDiv  = document.getElementById('teacherPage');
 const courseContainer = document.getElementById('courseContainer');
-const startCourseBtn = document.getElementById('startCourseBtnTeacher');
-const navContainer = document.getElementById('navContainer');
-const contentArea = document.getElementById('contentArea');
-const sidebar = document.getElementById('sidebar');
-const overlay = document.getElementById('overlay');
-const universalToggle = document.getElementById('sidebarToggleUniversal');
-const backToTeacherBtn = document.getElementById('backToTeacherBtn');
+const navContainer    = document.getElementById('navContainer');
+const contentArea     = document.getElementById('contentArea');
+const sidebar         = document.getElementById('sidebar');
+const overlay         = document.getElementById('overlay');
 
-// ========== ФУНКЦИИ КУРСА ==========
+// ========== ПРОГРЕСС ==========
 function updateProgress() {
-  const total = 21;
+  const total     = Object.keys(pagesData).length; // 21
   const completed = visitedPages.length;
-  const percent = Math.round((completed / total) * 100);
-  const fill = document.getElementById('progressFill');
-  const percentSpan = document.getElementById('progressPercent');
-  if (fill) fill.style.width = percent + '%';
-  if (percentSpan) percentSpan.innerText = percent + '%';
+  const percent   = Math.round((completed / total) * 100);
+  const fill      = document.getElementById('progressFill');
+  const span      = document.getElementById('progressPercent');
+  if (fill) {
+    fill.style.width = percent + '%';
+    fill.closest('[aria-valuenow]')?.setAttribute('aria-valuenow', percent);
+  }
+  if (span) span.textContent = percent + '%';
   localStorage.setItem('nailProgress', JSON.stringify(visitedPages));
 }
 
@@ -821,21 +744,33 @@ function markPageCompleted(pageId) {
   }
 }
 
+// ========== РЕНДЕР СТРАНИЦЫ ==========
 function renderPage(pageId) {
   const data = pagesData[pageId];
   if (!data) return;
+
   const pageDiv = document.createElement('div');
   pageDiv.className = 'page active-page fade-up';
+
+  const prevDisabled = pageId === 0  ? 'disabled' : '';
+  const nextDisabled = pageId === 20 ? 'disabled' : '';
+
   pageDiv.innerHTML = `
     ${data.content}
     <div class="nav-buttons">
-      <button class="quiz-btn" id="prevBtn" ${pageId === 0 ? 'disabled' : ''}>← ПРЕДЫДУЩИЙ</button>
-      <button class="quiz-btn" id="nextBtn" ${pageId === 20 ? 'disabled' : ''}>СЛЕДУЮЩИЙ →</button>
+      <button class="quiz-btn" id="prevBtn" ${prevDisabled}>← ПРЕДЫДУЩИЙ</button>
+      <button class="quiz-btn" id="nextBtn" ${nextDisabled}>СЛЕДУЮЩИЙ →</button>
     </div>
   `;
+
   contentArea.innerHTML = '';
   contentArea.appendChild(pageDiv);
 
+  // FIX: scroll content area to top on every page change
+  contentArea.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Navigation buttons
   document.getElementById('prevBtn')?.addEventListener('click', () => {
     if (currentPage > 0) goToPage(currentPage - 1);
   });
@@ -843,17 +778,52 @@ function renderPage(pageId) {
     if (currentPage < 20) goToPage(currentPage + 1);
   });
 
-  if (pageId === 7) {
-    const testBtn = document.getElementById('quizMedBtn');
-    if (testBtn) testBtn.onclick = () => alert("Тест: 1) Стерилизация? 2) При грибке? Ответ: сухожар, отказ.");
-  }
+  // Сертификат на странице 20
   if (pageId === 20) {
-    const certGen = document.getElementById('generateCertBtn');
-    if (certGen) certGen.onclick = () => alert("Сертификат сгенерирован.");
+    const certBtn = document.getElementById('generateCertBtn');
+    if (certBtn) {
+      certBtn.addEventListener('click', generateCertificate);
+    }
   }
 
   markPageCompleted(pageId);
   localStorage.setItem('currentCoursePage', currentPage);
+}
+
+// FIX: простая генерация сертификата вместо alert
+function generateCertificate() {
+  const win = window.open('', '_blank');
+  if (!win) { alert('Разрешите всплывающие окна для получения сертификата.'); return; }
+  win.document.write(`
+    <!DOCTYPE html>
+    <html lang="ru">
+    <head>
+      <meta charset="UTF-8">
+      <title>Сертификат Nail Heritage</title>
+      <style>
+        body { margin: 0; background: #0a0a0a; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: Georgia, serif; }
+        .cert { border: 2px solid #d4af6a; border-radius: 24px; padding: 3rem 4rem; text-align: center; color: #f0e1c6; max-width: 600px; }
+        h1 { font-size: 2rem; color: #d4af6a; margin-bottom: 0.5rem; }
+        h2 { font-size: 1.4rem; margin: 1.5rem 0 0.5rem; }
+        p  { color: #cfc5b5; font-size: 0.9rem; }
+        .date { margin-top: 2rem; font-size: 0.8rem; color: #8a7f70; }
+        button { margin-top: 2rem; background: #d4af6a; color: #0a0a0a; border: none; padding: 0.7rem 2rem; border-radius: 40px; font-size: 1rem; cursor: pointer; }
+      </style>
+    </head>
+    <body>
+      <div class="cert">
+        <p style="letter-spacing:3px; font-size:0.75rem; color:#d4af6a;">NAIL HERITAGE</p>
+        <h1>СЕРТИФИКАТ</h1>
+        <p>подтверждает успешное прохождение курса</p>
+        <h2>«Профессиональный маникюр»</h2>
+        <p>Все 20 уроков пройдены. Вы освоили технику, безопасность и основы продвижения.</p>
+        <div class="date">Дата: ${new Date().toLocaleDateString('ru-RU')}</div>
+        <button onclick="window.print()">🖨️ Распечатать</button>
+      </div>
+    </body>
+    </html>
+  `);
+  win.document.close();
 }
 
 function goToPage(pageId) {
@@ -866,41 +836,48 @@ function goToPage(pageId) {
 function updateActiveNav() {
   document.querySelectorAll('.nav-item').forEach(item => {
     const p = parseInt(item.dataset.page);
-    if (p === currentPage) item.classList.add('active');
-    else item.classList.remove('active');
+    item.classList.toggle('active', p === currentPage);
   });
 }
 
+// ========== НАВИГАЦИЯ ==========
 function buildNavigation() {
   navContainer.innerHTML = '';
   for (let i = 0; i <= 20; i++) {
-    const info = pagesData[i];
+    const info    = pagesData[i];
     const navItem = document.createElement('div');
-    navItem.className = 'nav-item';
-    navItem.innerHTML = `<i class="fas ${i===0 ? 'fa-home' : 'fa-book-open'}"></i> ${i}. ${info.title.substring(0, 28)}`;
+    navItem.className   = 'nav-item';
     navItem.dataset.page = i;
-    navItem.addEventListener('click', (e) => {
-      e.preventDefault();
+    navItem.innerHTML   = `<i class="fas ${i === 0 ? 'fa-home' : 'fa-book-open'}" aria-hidden="true"></i> ${i}. ${info.title.substring(0, 28)}`;
+    navItem.addEventListener('click', () => {
       goToPage(i);
-      if (window.innerWidth <= 760) closeMobileMenu();
+      // FIX: закрываем меню при выборе урока на мобиле
+      if (isMobile()) closeMobileMenu();
     });
     navContainer.appendChild(navItem);
   }
 }
 
-function isMobile() { return window.innerWidth <= 760; }
+// ========== САЙДБАР ==========
+function isMobile() {
+  // FIX: порог 767px согласован с CSS
+  return window.innerWidth <= 767;
+}
 
 function applyDesktopSidebarState() {
   if (!isMobile()) {
-    if (sidebarCollapsed) sidebar.classList.add('collapsed');
-    else sidebar.classList.remove('collapsed');
+    sidebar.classList.toggle('collapsed', sidebarCollapsed);
   }
 }
 
 function toggleSidebarUniversal() {
   if (isMobile()) {
-    if (sidebar.classList.contains('open-mobile')) closeMobileMenu();
-    else openMobileMenu();
+    // FIX: используем класс open-mobile (CSS: .sidebar.open-mobile → transform: translateX(0))
+    if (sidebar.classList.contains('open-mobile')) {
+      closeMobileMenu();
+    } else {
+      openMobileMenu();
+    }
   } else {
     sidebarCollapsed = !sidebarCollapsed;
     applyDesktopSidebarState();
@@ -910,16 +887,20 @@ function toggleSidebarUniversal() {
 
 function openMobileMenu() {
   sidebar.classList.add('open-mobile');
-  overlay.classList.add('open');
+  if (overlay) overlay.classList.add('open');
+  // FIX: блокируем прокрутку body когда меню открыто
+  document.body.style.overflow = 'hidden';
 }
 
 function closeMobileMenu() {
   sidebar.classList.remove('open-mobile');
-  overlay.classList.remove('open');
+  if (overlay) overlay.classList.remove('open');
+  document.body.style.overflow = '';
 }
 
+// ========== СТРАНИЦЫ ==========
 function startCourse() {
-  teacherPageDiv.style.display = 'none';
+  teacherPageDiv.style.display  = 'none';
   courseContainer.style.display = 'block';
   buildNavigation();
   applyDesktopSidebarState();
@@ -928,36 +909,30 @@ function startCourse() {
 }
 
 function showTeacherPage() {
-  teacherPageDiv.style.display = 'flex';
+  teacherPageDiv.style.display  = 'flex';
   courseContainer.style.display = 'none';
 }
 
 // ========== ИНИЦИАЛИЗАЦИЯ ==========
-// ========== ИНИЦИАЛИЗАЦИЯ ==========
-document.addEventListener('DOMContentLoaded', function() {
-  // Показываем страницу преподавателя, курс скрыт
-  if (teacherPageDiv) teacherPageDiv.style.display = 'flex';
+document.addEventListener('DOMContentLoaded', function () {
+  if (teacherPageDiv)  teacherPageDiv.style.display  = 'flex';
   if (courseContainer) courseContainer.style.display = 'none';
 
-  // Обработчики событий
-  const startBtn = document.getElementById('startCourseBtnTeacher');
-  if (startBtn) {
-    startBtn.addEventListener('click', startCourse);
-    console.log('Кнопка "Начать обучение" подключена');
-  } else {
-    console.error('Кнопка "Начать обучение" не найдена в DOM');
-  }
-
+  const startBtn       = document.getElementById('startCourseBtnTeacher');
   const universalToggle = document.getElementById('sidebarToggleUniversal');
-  const backToTeacher = document.getElementById('backToTeacherBtn');
-  const overlayEl = document.getElementById('overlay');
+  const backToTeacher  = document.getElementById('backToTeacherBtn');
 
+  if (startBtn)        startBtn.addEventListener('click', startCourse);
   if (universalToggle) universalToggle.addEventListener('click', toggleSidebarUniversal);
-  if (backToTeacher) backToTeacher.addEventListener('click', showTeacherPage);
-  if (overlayEl) overlayEl.addEventListener('click', closeMobileMenu);
+  if (backToTeacher)   backToTeacher.addEventListener('click', showTeacherPage);
+  // FIX: оверлей закрывает меню при тапе вне сайдбара
+  if (overlay)         overlay.addEventListener('click', closeMobileMenu);
 });
 
 window.addEventListener('resize', () => {
-  if (!isMobile() && sidebar && sidebar.classList.contains('open-mobile')) closeMobileMenu();
-  if (!isMobile() && sidebar) applyDesktopSidebarState();
+  if (!isMobile()) {
+    // При переходе на десктоп — убираем мобильные классы
+    closeMobileMenu();
+    applyDesktopSidebarState();
+  }
 });
