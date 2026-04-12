@@ -1,12 +1,50 @@
+// // ========== ФУНКЦИЯ ВИДЕОБЛОКА ==========
+// Генерирует блок с локальным видео.
+// Если файл не найден — показывает заглушку с кнопкой YouTube.
+function renderVideo(pageId, caption) {
+  const src     = videoFiles[pageId] || '';
+  const preview = photoFiles.previews[pageId] || '';
+  return (
+    '<div class="video-block">' +
+      '<video class="lesson-video" controls preload="metadata"' +
+             ' poster="' + preview + '"' +
+             ' onerror="this.parentElement.innerHTML = window._videoFallback(' + pageId + ')">' +
+        '<source src="' + src + '" type="video/mp4"' +
+                ' onerror="this.closest(\'.video-block\').innerHTML = window._videoFallback(' + pageId + ')">' +
+      '</video>' +
+      (caption ? '<p>' + caption + '</p>' : '') +
+    '</div>'
+  );
+}
+ 
+// Заглушка когда видео не загружено
+window._videoFallback = function(pageId) {
+  var ytLink = youtubeLinks[pageId] || '#';
+  var hasYT  = ytLink && ytLink !== '#';
+  var file   = videoFiles[pageId] || '';
+  var btn    = hasYT
+    ? '<a href="' + ytLink + '" target="_blank" class="video-placeholder-btn">' +
+        '<i class="fab fa-youtube"></i> Смотреть на YouTube' +
+      '</a>'
+    : '';
+  return (
+    '<div class="video-placeholder">' +
+      '<div class="video-placeholder-icon"><i class="fas fa-film"></i></div>' +
+      '<p class="video-placeholder-title">Видео ещё не загружено</p>' +
+      '<p class="video-placeholder-sub">Положите файл <code>' + file + '</code> на сервер</p>' +
+      btn +
+    '</div>'
+  );
+};
 // ========== ДАННЫЕ УРОКОВ (0..20) ==========
 const pagesData = {
   0: {
     title: "Вступление",
     content: `
       <h2>Добро пожаловать на курс «Nail Heritage»</h2>
-      <p>Меня зовут Анна Вересова, и я приветствую вас в мире профессионального маникюра. Этот курс создан для тех, кто хочет освоить востребованную творческую профессию с нуля или систематизировать имеющиеся знания.</p>
+      <p>Меня зовут Салибекова Камола, и я приветствую вас в мире профессионального маникюра. Этот курс создан для тех, кто хочет освоить востребованную творческую профессию с нуля или систематизировать имеющиеся знания.</p>
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=hello" title="Приветственное видео" allowfullscreen loading="lazy"></iframe>
+        <iframe src="https://www.youtube.com/embed/h8Cq1BwdTsg?si=2C_D_TRensTucTHq&amp;start=35" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         <p>🎥 Посмотрите вступительное видео, чтобы понять структуру курса и настроиться на обучение</p>
       </div>
       <h3>Как работать с курсом?</h3>
@@ -15,7 +53,7 @@ const pagesData = {
         <li>Выполняйте практические задания в конце каждой страницы – это ключ к навыку.</li>
         <li>Ведите конспект: записывайте важные термины, алгоритмы, свои ошибки.</li>
         <li>Используйте видеоуроки как дополнение к тексту – паузы, пересматривайте сложные моменты.</li>
-        <li>Прогресс сохраняется автоматически – вы можете возвращаться к любому уроку в любое время.</li>
+      
       </ul>
       <div class="task-box">
         <strong>🎯 Ваше первое задание</strong><br>
@@ -65,7 +103,7 @@ const pagesData = {
         • Спрос на мастеров растёт на 15–20% в год (данные hh.ru).
       </div>
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example1" title="Реалии профессии" allowfullscreen loading="lazy"></iframe>
+       <iframe width="560" height="315" src="https://www.youtube.com/embed/fwVVRigFf1M?si=_cC8YXlyIUssc9qr&amp;start=95" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         <p style="margin-top: 0.5rem;">🎥 Видеоинтервью с топ-мастером о реальной жизни в индустрии</p>
       </div>
     `
@@ -99,7 +137,7 @@ const pagesData = {
         3. Попробуйте сделать европейский маникюр себе на одну руку (только ремувером и палочкой).
       </div>
       <div class="video-block">
-        <iframe src="https://www.youtube.com/embed/example2" title="Виды маникюра" allowfullscreen loading="lazy"></iframe>
+       <iframe width="560" height="315" src="https://www.youtube.com/embed/p3L9Uz2GXO0?si=tfZcgxNls45voewX&amp;start=80" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         <p>🎥 Наглядное сравнение 4 техник (видео от международного тренера)</p>
       </div>
     `
@@ -715,34 +753,34 @@ let currentPage  = parseInt(localStorage.getItem('currentCoursePage')) || 0;
 let sidebarCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
 
 // ========== DOM ==========
-const teacherPageDiv  = document.getElementById('teacherPage');
-const courseContainer = document.getElementById('courseContainer');
-const navContainer    = document.getElementById('navContainer');
-const contentArea     = document.getElementById('contentArea');
-const sidebar         = document.getElementById('sidebar');
-const overlay         = document.getElementById('overlay');
+let teacherPageDiv  = null;
+let courseContainer = null;
+let navContainer    = null;
+let contentArea     = null;
+let sidebar         = null;
+let overlay         = null;
 
 // ========== ПРОГРЕСС ==========
-function updateProgress() {
-  const total     = Object.keys(pagesData).length; // 21
-  const completed = visitedPages.length;
-  const percent   = Math.round((completed / total) * 100);
-  const fill      = document.getElementById('progressFill');
-  const span      = document.getElementById('progressPercent');
-  if (fill) {
-    fill.style.width = percent + '%';
-    fill.closest('[aria-valuenow]')?.setAttribute('aria-valuenow', percent);
-  }
-  if (span) span.textContent = percent + '%';
-  localStorage.setItem('nailProgress', JSON.stringify(visitedPages));
-}
+// function updateProgress() {
+//   const total     = Object.keys(pagesData).length; // 21
+//   const completed = visitedPages.length;
+//   const percent   = Math.round((completed / total) * 100);
+//   const fill      = document.getElementById('progressFill');
+//   const span      = document.getElementById('progressPercent');
+//   if (fill) {
+//     fill.style.width = percent + '%';
+//     fill.closest('[aria-valuenow]')?.setAttribute('aria-valuenow', percent);
+//   }
+//   if (span) span.textContent = percent + '%';
+//   localStorage.setItem('nailProgress', JSON.stringify(visitedPages));
+// }
 
-function markPageCompleted(pageId) {
-  if (!visitedPages.includes(pageId)) {
-    visitedPages.push(pageId);
-    updateProgress();
-  }
-}
+// function markPageCompleted(pageId) {
+//   if (!visitedPages.includes(pageId)) {
+//     visitedPages.push(pageId);
+//     updateProgress();
+//   }
+// }
 
 // ========== РЕНДЕР СТРАНИЦЫ ==========
 function renderPage(pageId) {
@@ -786,7 +824,7 @@ function renderPage(pageId) {
     }
   }
 
-  markPageCompleted(pageId);
+  // markPageCompleted(pageId);
   localStorage.setItem('currentCoursePage', currentPage);
 }
 
@@ -904,7 +942,6 @@ function startCourse() {
   courseContainer.style.display = 'block';
   buildNavigation();
   applyDesktopSidebarState();
-  updateProgress();
   goToPage(currentPage);
 }
 
@@ -915,6 +952,14 @@ function showTeacherPage() {
 
 // ========== ИНИЦИАЛИЗАЦИЯ ==========
 document.addEventListener('DOMContentLoaded', function () {
+  // Инициализируем DOM-переменные здесь — элементы уже существуют
+  teacherPageDiv  = document.getElementById('teacherPage');
+  courseContainer = document.getElementById('courseContainer');
+  navContainer    = document.getElementById('navContainer');
+  contentArea     = document.getElementById('contentArea');
+  sidebar         = document.getElementById('sidebar');
+  overlay         = document.getElementById('overlay');
+
   if (teacherPageDiv)  teacherPageDiv.style.display  = 'flex';
   if (courseContainer) courseContainer.style.display = 'none';
 
